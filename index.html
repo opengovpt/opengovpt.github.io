@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- The page loads nothing from anywhere else: two files of its own, one font, no script. -->
+<!-- The page loads nothing from anywhere else: its own files, one font, no script. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>opengov.pt · Ferramentas abertas para os sistemas do Estado</title>
-<meta name="description" content="Bibliotecas e pequenos programas de código aberto que dão aos sistemas do Estado português a API que lhes falta. Projeto comunitário, sem ligação ao Governo.">
+<title>opengov.pt · Interfaces abertas para todos</title>
+<meta name="description" content="Código aberto que dá aos sistemas do Estado português a interface que lhes falta: para pessoas, programas e assistentes de IA. Projeto comunitário, sem ligação ao Governo.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,56 +18,60 @@
 <header class="top">
 <div class="wrap">
 <a class="name" href="#topo">opengov.pt</a>
-<nav aria-label="Principal">
-<a href="#projetos">Projetos</a>
-<a href="#formato">Formato</a>
 <a href="https://github.com/opengovpt">GitHub</a>
-</nav>
 </div>
 </header>
 
 <main id="conteudo">
 <section class="wrap lead">
-<h1>Ferramentas abertas para os sistemas do Estado</h1>
-<p>Bibliotecas e pequenos programas de código aberto que dão aos sistemas do Estado português a API que lhes falta: para os seus programas, para o Postman e para assistentes de IA.</p>
-<p>Consultar é imediato. Alterar mostra primeiro o que vai mudar, e só segue quando uma pessoa confirma.</p>
-<p class="actions">
-<a class="button" href="#projetos">Ver os projetos</a>
-<a class="button plain" href="https://github.com/opengovpt">Código no GitHub</a>
-</p>
+<h1>Interfaces abertas para todos</h1>
+<p>Código aberto que dá aos sistemas do Estado português a interface que lhes falta.</p>
+</section>
+
+<!-- The idea, in three pictures. Each picture is decoration: the words beside it say the same. -->
+<section class="wrap">
+<ol class="story">
+<li>
+<img src="img/fechado.svg" alt="" width="240" height="180">
+<h2>Hoje</h2>
+<p>Um ecrã para preencher à mão, linha a linha.</p>
+</li>
+<li>
+<img src="img/aberto.svg" alt="" width="240" height="180">
+<h2>Com uma interface aberta</h2>
+<p>Os seus programas fazem esse trabalho por si.</p>
+</li>
+<li>
+<img src="img/todos.svg" alt="" width="240" height="180">
+<h2>Para todos</h2>
+<p>Pessoas, folhas de cálculo, programas e assistentes de IA.</p>
+</li>
+</ol>
 </section>
 
 <section id="projetos" class="band">
 <div class="wrap">
 <h2>Projetos</h2>
-<p>Um projeto por sistema, todos com o mesmo formato.</p>
-<!-- One <li> per project. A new project is a copy of one of these, and nothing else. -->
+<!-- One <li> per project, with its picture in img/. A new project is a copy of one of these, and nothing else. -->
 <ul class="projects">
 <li>
-<div class="id">
-<span class="short">sigo</span>
-<span class="state ready">Disponível</span>
-</div>
-<div class="about">
-<h3>SIGO, o sistema da oferta educativa e formativa</h3>
-<p>Para entidades formadoras. Escreve e valida os ficheiros Excel que o SIGO importa: módulos, cursos, ações de formação, formandos e inscrições. O serviço sigod entra no SIGO com a conta da entidade e oferece o seu trabalho como API HTTP e como ferramentas para IA.</p>
+<img src="img/sigo.svg" alt="" width="96" height="96">
+<div>
+<h3>sigo <span class="state ready">Disponível</span></h3>
+<p>Formação profissional: cursos, ações e inscrições no SIGO.</p>
 <p class="links">
-<a href="https://github.com/opengovpt/sigo/releases/latest">Descarregar o sigod</a>
-<a href="https://github.com/opengovpt/sigo">Repositório</a>
-<a href="https://github.com/opengovpt/sigo#resumo-em-português">Como usar</a>
+<a href="https://github.com/opengovpt/sigo/releases/latest">Descarregar</a>
+<a href="https://github.com/opengovpt/sigo">Código</a>
 </p>
 </div>
 </li>
 <li>
-<div class="id">
-<span class="short">ru</span>
-<span class="state building">Em desenvolvimento</span>
-</div>
-<div class="about">
-<h3>Relatório Único, Anexo C (formação contínua)</h3>
-<p>Para todas as entidades empregadoras. Os tipos, as validações e o ficheiro XML do Anexo C, a partir das especificações técnicas públicas do Relatório Único.</p>
+<img src="img/ru.svg" alt="" width="96" height="96">
+<div>
+<h3>ru <span class="state building">Em desenvolvimento</span></h3>
+<p>Relatório Único: o Anexo C, da formação contínua.</p>
 <p class="links">
-<a href="https://github.com/opengovpt/ru">Repositório</a>
+<a href="https://github.com/opengovpt/ru">Código</a>
 </p>
 </div>
 </li>
@@ -76,35 +80,26 @@
 </div>
 </section>
 
-<section id="formato" class="band tint">
+<section class="band tint">
 <div class="wrap">
-<h2>O mesmo formato em todos</h2>
-<div class="rules">
-<div>
-<h3>Uma biblioteca sem dependências</h3>
-<p>Os tipos, as validações e os ficheiros de cada sistema, só com a biblioteca padrão do Go. Não contacta o sistema.</p>
-</div>
-<div>
-<h3>Um pequeno serviço</h3>
-<p>Entra no sistema com a conta da própria entidade e oferece o seu trabalho como API HTTP, com documento OpenAPI, e como ferramentas MCP para IA.</p>
-</div>
-<div>
+<h2>Como funciona</h2>
+<ul class="rules">
+<li>
+<img src="img/codigo.svg" alt="" width="64" height="64">
+<h3>Código aberto</h3>
+<p>Qualquer pessoa pode ler, usar e melhorar. Licença Apache-2.0.</p>
+</li>
+<li>
+<img src="img/confirma.svg" alt="" width="64" height="64">
 <h3>Uma pessoa confirma</h3>
-<p>Uma alteração mostra primeiro o que vai mudar. Só segue quando uma pessoa a confirma, numa página que abre apenas no seu computador. Nenhuma IA confirma.</p>
-</div>
-<div>
-<h3>Sem segredos guardados</h3>
-<p>Nenhuma palavra-passe e nenhum dado pessoal em registos, testes ou repositórios. Cada entidade usa a sua própria conta.</p>
-</div>
-<div>
-<h3>Testado sem tocar no sistema real</h3>
-<p>Cada projeto traz uma cópia de faz-de-conta do sistema, com dados inventados, e é contra ela que os testes correm.</p>
-</div>
-<div>
-<h3>Quem opera o sistema é avisado</h3>
-<p>Antes de cada primeira publicação escrevemos à entidade responsável pelo sistema. O código é público, sob a licença Apache-2.0.</p>
-</div>
-</div>
+<p>Antes de alterar, mostra o que vai mudar. Só segue com um sim.</p>
+</li>
+<li>
+<img src="img/conta.svg" alt="" width="64" height="64">
+<h3>Com a sua conta</h3>
+<p>Corre no seu computador, com a conta da sua entidade.</p>
+</li>
+</ul>
 </div>
 </section>
 </main>
@@ -112,7 +107,7 @@
 <footer class="wrap foot">
 <div>
 <p class="name">opengov.pt</p>
-<p class="small">Projeto comunitário, sem ligação ao Governo nem às entidades que operam os sistemas. Cada entidade usa a sua própria conta em cada sistema.</p>
+<p class="small">Projeto comunitário, sem ligação ao Governo nem às entidades que operam os sistemas.</p>
 </div>
 <nav aria-label="Rodapé">
 <a href="https://github.com/opengovpt">GitHub</a>

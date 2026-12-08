@@ -5,17 +5,23 @@ domínio não aponta para aqui, está em <https://opengovpt.github.io>.
 
 ## Como é feita
 
-Uma página, `index.html`, e uma folha de estilos, `style.css`. Não há passo de construção, não há
-JavaScript, e a página não carrega nada de outro sítio: a política no cimo de `index.html` proíbe-o, e o
-tipo de letra vem deste repositório. O GitHub Pages serve o ramo `main` tal como está.
+Uma página, `index.html`, uma folha de estilos, `style.css`, e as imagens em `img/`. Não há passo de
+construção, não há JavaScript, e a página não carrega nada de outro sítio: a política no cimo de
+`index.html` proíbe-o, e o tipo de letra e as imagens vêm deste repositório. O GitHub Pages serve o ramo
+`main` tal como está.
+
+A página diz pouco e mostra muito: a ideia em três imagens (hoje, com uma interface aberta, para todos),
+os projetos, e três regras. O pormenor de cada projeto está no seu repositório.
 
 Para a ver no seu computador, abra `index.html` no navegador.
 
 ## Acrescentar um projeto
 
-Em `index.html`, copie um `<li>` da lista `projects` e mude o nome, o estado, o título, o texto e as
+Em `index.html`, copie um `<li>` da lista `projects` e mude a imagem, o nome, o estado, a frase e as
 ligações. Os estados são dois: `ready` (Disponível) e `building` (Em desenvolvimento). Um projeto entra
 na lista quando o seu repositório existe.
+
+A imagem do projeto é um SVG quadrado em `img/`, com o nome do projeto, desenhado como os outros dois.
 
 ## O aspeto
 
@@ -27,10 +33,14 @@ familiar a quem os conhece. O resto é do projeto, e há três regras:
 - As cores estão no cimo de `style.css`, cada uma com o seu uso. O texto tem contraste de 4,5 para 1 ou
   mais sobre o seu fundo.
 
+As imagens são SVG escritos à mão, só com essas cores: formas simples, sem texto dentro. São decoração
+(`alt=""`): o que cada uma mostra está escrito ao lado.
+
 ## Licenças
 
-O código está sob a licença Apache-2.0 ([LICENSE](LICENSE)). O tipo de letra Noto Sans está sob a SIL
-Open Font License 1.1 ([fonts/OFL.txt](fonts/OFL.txt)); o ficheiro é o subconjunto latino de
-`@fontsource-variable/noto-sans` 5.2.10.
+O código e as imagens de `img/`, desenhadas para este projeto, estão sob a licença Apache-2.0
+([LICENSE](LICENSE)). O tipo de letra Noto Sans está sob a SIL Open Font License 1.1
+([fonts/OFL.txt](fonts/OFL.txt)); o ficheiro é o subconjunto latino de `@fontsource-variable/noto-sans`
+5.2.10.
 
 Projeto comunitário, sem ligação ao Governo nem às entidades que operam os sistemas.
