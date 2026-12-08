@@ -1,0 +1,88 @@
+/* opengov.pt: one page, this one stylesheet, one font file. No script, no build, nothing loaded from elsewhere.
+   The typeface and the blue are the ones Portugal's public sites use, so the page reads as familiar; the State's
+   logo and symbols are not used, and the page's first line says whose it is (README, "O aspeto"). */
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("fonts/noto-sans-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --blue: #034ad8;       /* links, buttons, focus */
+  --navy: #021c51;       /* headings, the name */
+  --ink: #2b363c;        /* text */
+  --quiet: #475164;      /* small print */
+  --line: #e1e4ea;
+  --tint: #f7f8fa;       /* the Formato band */
+  --notice: #f1f3f8;     /* the first line */
+  --ready: #c2f2e2;      --ready-ink: #005539;
+  --building: #e5eeff;   --building-ink: #0338a2;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 1rem/1.5 "Noto Sans", system-ui, sans-serif; color: var(--ink); background: #fff; }
+.wrap { display: block; max-width: 70rem; margin: 0 auto; padding-inline: 1.5rem; }
+
+a { color: var(--blue); font-weight: 500; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; color: var(--navy); font-weight: 700; }
+h1 { max-width: 51rem; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; }
+h2 { font-size: 1.75rem; line-height: 1.4; }
+h3 { margin-bottom: .5rem; font-size: 1.125rem; }
+p { margin: 0; }
+
+.skip { position: absolute; left: -100rem; padding: .75rem 1rem; background: #fff; }
+.skip:focus { left: .5rem; top: .5rem; z-index: 1; }
+
+.notice { background: var(--notice); border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--quiet); }
+.notice .wrap { padding-block: .625rem; }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap, .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; }
+.top .wrap { padding-block: 1rem; }
+.name { font-size: 1.375rem; font-weight: 700; color: var(--navy); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+nav a, .links a { display: inline-block; padding-block: .625rem; }  /* 44px to touch */
+.top nav a { color: var(--navy); text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+.lead { padding-block: 4.5rem 4rem; }
+.lead h1 { margin-bottom: 1.5rem; }
+.lead p { max-width: 42.5rem; margin-bottom: .75rem; font-size: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; padding-top: 1.25rem; }
+.button { padding: .75rem 1.25rem; border: 1px solid var(--blue); border-radius: 4px; background: var(--blue); color: #fff; text-decoration: none; }
+.button.plain { background: #fff; color: var(--blue); }
+.button:hover { text-decoration: underline; }
+
+.band { border-top: 1px solid var(--line); }
+.band .wrap { padding-block: 3.5rem; }
+.tint { background: var(--tint); border-bottom: 1px solid var(--line); }
+.band h2 + p { margin: .5rem 0 2rem; }
+
+.projects { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.projects li { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.id { flex: 0 0 13.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.short { font-size: 1.5rem; line-height: 1.2; font-weight: 700; color: var(--navy); }
+.state { padding: .125rem .625rem; border-radius: 4px; font-size: .8125rem; font-weight: 500; }
+.ready { background: var(--ready); color: var(--ready-ink); }
+.building { background: var(--building); color: var(--building-ink); }
+.about { flex: 999 1 26rem; min-width: 0; }
+.about p { max-width: 47.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .25rem; }
+.ask { margin-top: 1.5rem; }
+
+.tint h2 { margin-bottom: 2rem; }
+.rules { display: flex; flex-wrap: wrap; gap: 2.5rem 2rem; }
+.rules div { flex: 1 1 17.5rem; min-width: 0; }
+
+.foot { align-items: flex-start; padding-block: 2.5rem; }
+.foot div { flex: 1 1 20rem; min-width: 0; }
+.foot .name { margin-bottom: .5rem; font-size: 1.125rem; }
+.small { max-width: 35rem; font-size: .875rem; color: var(--quiet); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,0 +1,36 @@
+# opengov.pt
+
+A página de [opengov.pt](https://opengov.pt): diz o que o projeto é e mostra os seus projetos. Enquanto o
+domínio não aponta para aqui, está em <https://opengovpt.github.io>.
+
+## Como é feita
+
+Uma página, `index.html`, e uma folha de estilos, `style.css`. Não há passo de construção, não há
+JavaScript, e a página não carrega nada de outro sítio: a política no cimo de `index.html` proíbe-o, e o
+tipo de letra vem deste repositório. O GitHub Pages serve o ramo `main` tal como está.
+
+Para a ver no seu computador, abra `index.html` no navegador.
+
+## Acrescentar um projeto
+
+Em `index.html`, copie um `<li>` da lista `projects` e mude o nome, o estado, o título, o texto e as
+ligações. Os estados são dois: `ready` (Disponível) e `building` (Em desenvolvimento). Um projeto entra
+na lista quando o seu repositório existe.
+
+## O aspeto
+
+O tipo de letra (Noto Sans) e o azul são os que os sítios públicos portugueses usam, para a página ser
+familiar a quem os conhece. O resto é do projeto, e há três regras:
+
+- A primeira linha da página diz que este não é um sítio do Estado. Fica sempre lá.
+- Nada do Estado entra aqui: nem o logótipo do gov.pt, nem o escudo, nem a esfera armilar.
+- As cores estão no cimo de `style.css`, cada uma com o seu uso. O texto tem contraste de 4,5 para 1 ou
+  mais sobre o seu fundo.
+
+## Licenças
+
+O código está sob a licença Apache-2.0 ([LICENSE](LICENSE)). O tipo de letra Noto Sans está sob a SIL
+Open Font License 1.1 ([fonts/OFL.txt](fonts/OFL.txt)); o ficheiro é o subconjunto latino de
+`@fontsource-variable/noto-sans` 5.2.10.
+
+Projeto comunitário, sem ligação ao Governo nem às entidades que operam os sistemas.
