@@ -7,6 +7,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>opengov.pt · Interfaces abertas para todos</title>
 <meta name="description" content="Código aberto que dá aos sistemas do Estado português a interface que lhes falta: para pessoas, programas e assistentes de IA. Projeto comunitário, sem ligação ao Governo.">
+<meta name="theme-color" content="#034ad8">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opengov.pt/">
+<meta property="og:title" content="opengov.pt · Interfaces abertas para todos">
+<meta property="og:description" content="Código aberto que dá aos sistemas do Estado português a interface que lhes falta: para pessoas, programas e assistentes de IA.">
+<link rel="canonical" href="https://opengov.pt/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,8 +23,15 @@
 
 <header class="top">
 <div class="wrap">
-<a class="name" href="#topo">opengov.pt</a>
-<a href="https://github.com/opengovpt">GitHub</a>
+<a class="brand" href="#topo">
+<img src="favicon.svg" alt="" width="24" height="24">
+<span>opengov.pt</span>
+</a>
+<nav aria-label="Navegação principal">
+<a href="#projetos">Projetos</a>
+<a href="#como-funciona">Como funciona</a>
+<a class="nav-ext" href="https://github.com/opengovpt">GitHub<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3L5 11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</nav>
 </div>
 </header>
 
@@ -26,93 +39,130 @@
 <section class="wrap lead">
 <h1>Interfaces abertas para todos</h1>
 <p>Código aberto que dá aos sistemas do Estado português a interface que lhes falta.</p>
+<div class="actions">
+<a class="btn primary" href="#projetos">Ver projetos</a>
+<a class="btn secondary" href="#como-funciona">Como funciona</a>
+</div>
 </section>
 
 <!-- The idea, in three pictures. Each picture is decoration: the words beside it say the same. -->
-<section class="wrap">
+<section class="wrap story-wrap" aria-label="A ideia em três passos">
 <ol class="story">
 <li>
 <img src="img/fechado.svg" alt="" width="240" height="180">
+<div class="story-copy">
+<p class="step" aria-hidden="true">01</p>
 <h2>Hoje</h2>
 <p>Um ecrã para preencher à mão, linha a linha.</p>
+</div>
 </li>
 <li>
 <img src="img/aberto.svg" alt="" width="240" height="180">
+<div class="story-copy">
+<p class="step" aria-hidden="true">02</p>
 <h2>Com uma interface aberta</h2>
 <p>Os seus programas fazem esse trabalho por si.</p>
+</div>
 </li>
 <li>
 <img src="img/todos.svg" alt="" width="240" height="180">
+<div class="story-copy">
+<p class="step" aria-hidden="true">03</p>
 <h2>Para todos</h2>
 <p>Pessoas, folhas de cálculo, programas e assistentes de IA.</p>
+</div>
 </li>
 </ol>
 </section>
 
 <section id="projetos" class="band">
 <div class="wrap">
+<div class="section-head">
 <h2>Projetos</h2>
+<p class="section-lead">Bibliotecas, APIs locais e servidores MCP para ligar os seus programas a sistemas públicos portugueses.</p>
+</div>
 <!-- One <li> per project, with its picture in img/. A new project is a copy of one of these, and nothing else. -->
 <ul class="projects">
 <li>
+<div class="project-body">
 <img src="img/sigo.svg" alt="" width="96" height="96">
-<div>
+<div class="project-info">
 <h3>sigo <span class="state ready">Disponível</span></h3>
 <p>Formação profissional: cursos, ações e inscrições no SIGO.</p>
-<p class="links">
-<a href="https://github.com/opengovpt/sigo/releases/latest">Descarregar</a>
-<a href="https://github.com/opengovpt/sigo">Código</a>
-</p>
+<p class="meta">Biblioteca Go · API HTTP · MCP</p>
 </div>
+</div>
+<p class="links">
+<a class="btn primary" href="https://github.com/opengovpt/sigo/releases/latest">Descarregar</a>
+<a class="btn secondary" href="https://github.com/opengovpt/sigo">Ver código</a>
+</p>
 </li>
 <li>
+<div class="project-body">
 <img src="img/ru.svg" alt="" width="96" height="96">
-<div>
+<div class="project-info">
 <h3>ru <span class="state building">Em desenvolvimento</span></h3>
 <p>Relatório Único: o Anexo C, da formação contínua.</p>
-<p class="links">
-<a href="https://github.com/opengovpt/ru">Código</a>
-</p>
+<p class="meta">Biblioteca Go · XML Anexo C</p>
 </div>
+</div>
+<p class="links">
+<a class="btn primary" href="https://github.com/opengovpt/ru">Ver código</a>
+</p>
 </li>
 </ul>
-<p class="ask">Que sistema lhe faz falta? <a href="https://github.com/opengovpt/opengovpt.github.io/issues/new">Proponha-o no GitHub</a>.</p>
+<div class="ask">
+<p><strong>Que sistema lhe faz falta?</strong> Proponha o próximo sistema público a integrar.</p>
+<a class="btn secondary" href="https://github.com/opengovpt/opengovpt.github.io/issues/new">Propor no GitHub</a>
+</div>
 </div>
 </section>
 
-<section class="band tint">
+<section id="como-funciona" class="band tint">
 <div class="wrap">
+<div class="section-head">
 <h2>Como funciona</h2>
+<p class="section-lead">Três regras simples em todos os projetos.</p>
+</div>
 <ul class="rules">
 <li>
 <img src="img/codigo.svg" alt="" width="64" height="64">
+<div class="rule-copy">
 <h3>Código aberto</h3>
 <p>Qualquer pessoa pode ler, usar e melhorar. Licença Apache-2.0.</p>
+</div>
 </li>
 <li>
 <img src="img/confirma.svg" alt="" width="64" height="64">
+<div class="rule-copy">
 <h3>Uma pessoa confirma</h3>
 <p>Antes de alterar, mostra o que vai mudar. Só segue com um sim.</p>
+</div>
 </li>
 <li>
 <img src="img/conta.svg" alt="" width="64" height="64">
+<div class="rule-copy">
 <h3>Com a sua conta</h3>
 <p>Corre no seu computador, com a conta da sua entidade.</p>
+</div>
 </li>
 </ul>
 </div>
 </section>
 </main>
 
-<footer class="wrap foot">
-<div>
+<footer class="foot-band">
+<div class="wrap foot">
+<div class="foot-id">
 <p class="name">opengov.pt</p>
 <p class="small">Projeto comunitário, sem ligação ao Governo nem às entidades que operam os sistemas.</p>
 </div>
 <nav aria-label="Rodapé">
 <a href="https://github.com/opengovpt">GitHub</a>
 <a href="https://github.com/opengovpt/opengovpt.github.io">Código desta página</a>
+<a href="#topo">Voltar ao topo</a>
 </nav>
+</div>
 </footer>
 </body>
 </html>
