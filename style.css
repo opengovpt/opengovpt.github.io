@@ -47,10 +47,11 @@ body {
 
 a { color: var(--blue); font-weight: 500; text-underline-offset: .18em; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-h1, h2, h3, .project-title { margin: 0; color: var(--navy); font-weight: 700; }
+.projects-scroller:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+h1, h2, h3 { margin: 0; color: var(--navy); font-weight: 700; }
 h1 { font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 h2 { font-size: clamp(1.5rem, 3.5vw, 1.875rem); line-height: 1.25; letter-spacing: -.015em; }
-h3, .project-title { font-size: 1.25rem; line-height: 1.3; }
+h3 { font-size: 1.25rem; line-height: 1.3; }
 p { margin: 0; text-wrap: pretty; }
 ol, ul { list-style: none; margin: 0; padding: 0; }
 img { display: block; max-width: 100%; height: auto; }
@@ -229,67 +230,48 @@ img { display: block; max-width: 100%; height: auto; }
 .section-lead { max-width: 42rem; margin-top: .375rem; font-size: 1rem; color: var(--quiet); }
 .tint { background: var(--tint); }
 
-/* Projects header & native <details> grid toggle (Enter + Space + mouse/touch, WCAG 2.2 SC 2.2.2) */
+/* Projects header & native <details> grid toggle (Enter + Space + mouse/touch) */
 .projects-head { margin-bottom: .875rem; }
-.gallery-toggle { margin-bottom: 1.5rem; }
+.gallery-toggle { margin-bottom: 1.25rem; }
 .gallery-btn { list-style: none; user-select: none; }
 .gallery-btn::-webkit-details-marker { display: none; }
+.gallery-toggle .lbl-open { display: none; }
+.gallery-toggle[open] .lbl-closed { display: none; }
+.gallery-toggle[open] .lbl-open { display: inline; }
 .gallery-toggle[open] .gallery-btn { background: var(--notice); border-color: var(--navy); }
 
-/* Projects infinite rolling gallery (seamless -50% loop, capped to 82rem so >= 4 cards always fill viewport;
-   overflow: clip with overflow: hidden fallback prevents browser fragment/find scrolling from opening gaps). */
-@keyframes gallery-roll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.projects-stage {
-  position: relative;
-  max-width: 82rem;
+/* Scrollable horizontal gallery: trackpad/touch swipe, visible thin scrollbar, scroll-snap,
+   and keyboard arrow scrolling on the focused region. The next card peeks in from the right edge
+   on both desktop and mobile to signal horizontal scrollability. */
+.projects-scroller {
+  max-width: 66rem;
   margin: 0 auto;
-  overflow: hidden;
-  overflow: clip;
-  padding-block: .5rem 1.25rem;
-  mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 1rem), transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 1rem), transparent 100%);
-}
-@media (min-width: 36rem) {
-  .projects-stage {
-    mask-image: linear-gradient(to right, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
-  }
+  padding-inline: clamp(1rem, 4vw, 1.75rem);
+  padding-block: .25rem 1rem;
+  scroll-padding-inline: clamp(1rem, 4vw, 1.75rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  border-radius: 12px;
 }
 
-/* Single semantic list: visually hidden during auto-roll so mouse clicks on .projects-marquee never shift layout,
-   and expanded immediately into a static grid whenever focus is inside .projects-list, toggled open, reduced motion, or print. */
 .projects-list {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.projects-marquee {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: gallery-roll 38s linear infinite;
-}
-
-.projects-track {
   display: flex;
   align-items: stretch;
   gap: 1.25rem;
-  padding-right: 1.25rem;
+}
+
+/* Trailing spacer so the last card keeps right-side breathing room inside the overflow container. */
+.projects-list::after {
+  content: "";
+  flex: 0 0 clamp(.25rem, 2vw, .75rem);
 }
 
 .project-card {
-  flex: none;
-  width: min(25.5rem, 84vw);
+  flex: 0 0 min(24rem, calc(100% - 2.25rem));
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   gap: 1.125rem;
@@ -301,8 +283,7 @@ img { display: block; max-width: 100%; height: auto; }
 .project-body { display: flex; align-items: flex-start; gap: 1rem; }
 .project-card img { flex: none; width: 4.25rem; height: 4.25rem; border-radius: 8px; }
 .project-info { min-width: 0; flex: 1; }
-.project-card h3,
-.project-title { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .625rem; margin-bottom: .375rem; font-size: 1.375rem; }
+.project-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .625rem; margin-bottom: .375rem; font-size: 1.375rem; }
 .state { padding: .1875rem .5625rem; border-radius: 6px; font-size: .75rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
 .ready { background: var(--ready); color: var(--ready-ink); }
 .building { background: var(--building); color: var(--building-ink); }
@@ -317,83 +298,40 @@ img { display: block; max-width: 100%; height: auto; }
   .project-card img { width: 3.75rem; height: 3.75rem; }
 }
 
-/* Hover pauses the visual loop smoothly in place on pointer devices. */
-@media (hover: hover) {
-  .projects-stage:hover .projects-marquee { animation-play-state: paused; }
-}
-
-/* Expanded static grid when toggled ("Ver todos em grelha") — zero :has() dependency. */
-.gallery-toggle[open] ~ .projects-stage {
-  max-width: 66rem;
-  padding-inline: clamp(1rem, 4vw, 1.75rem);
+/* Expanded static grid when toggled ("Ver todos em grelha"). */
+.gallery-toggle[open] ~ .projects-scroller {
+  overflow: visible;
   padding-block: 0;
-  overflow: visible;
-  mask-image: none;
-  -webkit-mask-image: none;
 }
-.gallery-toggle[open] ~ .projects-stage .projects-marquee { display: none; }
-.gallery-toggle[open] ~ .projects-stage .projects-list {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 0;
-  overflow: visible;
-  clip-path: none;
+.gallery-toggle[open] ~ .projects-scroller .projects-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.25rem;
 }
-.gallery-toggle[open] ~ .projects-stage .projects-list .project-card { width: auto; }
-
-/* Expanded static grid whenever focus is inside .projects-list (keyboard Tab OR subsequent mouse clicks
-   inside the expanded list keep :focus-within true across mousedown/mouseup in all browsers; leaving focus
-   collapses immediately with zero delay so the next focused link is never pulled off-screen). */
-.projects-list:focus-within {
-  position: static;
+.gallery-toggle[open] ~ .projects-scroller .projects-list::after { display: none; }
+.gallery-toggle[open] ~ .projects-scroller .project-card {
+  flex: auto;
   width: auto;
-  height: auto;
-  margin: 0;
-  overflow: visible;
-  clip-path: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 1.25rem;
+  scroll-snap-align: none;
 }
-.projects-list:focus-within .project-card { width: auto; }
 
-.projects-stage:has(.projects-list:focus-within) {
-  max-width: 66rem;
-  padding-inline: clamp(1rem, 4vw, 1.75rem);
-  padding-block: 0;
-  overflow: visible;
-  mask-image: none;
-  -webkit-mask-image: none;
-}
-.projects-stage:has(.projects-list:focus-within) .projects-marquee { display: none; }
-
-@media (prefers-reduced-motion: reduce), print {
+@media print {
   .gallery-toggle { display: none; }
-  .projects-stage {
-    max-width: 66rem;
-    padding-inline: clamp(1rem, 4vw, 1.75rem);
+  .projects-scroller {
+    overflow: visible;
     padding-block: 0;
-    overflow: visible;
-    mask-image: none;
-    -webkit-mask-image: none;
   }
-  .projects-marquee { display: none; }
   .projects-list {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip-path: none;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: 1.25rem;
   }
-  .projects-list .project-card { width: auto; }
+  .projects-list::after { display: none; }
+  .project-card {
+    flex: auto;
+    width: auto;
+    scroll-snap-align: none;
+  }
 }
 
 .ask {

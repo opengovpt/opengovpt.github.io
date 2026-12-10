@@ -16,7 +16,7 @@ Para a ver no seu computador, abra `index.html` no navegador.
 
 ## Acrescentar um projeto
 
-Em `index.html`, copie um `<li class="project-card">` na lista `projects-list` (e o cartão espelho correspondente em `<div class="project-card">` nas duas faixas `projects-track` de `projects-marquee`, com `tabindex="-1"` nas ligações e `<p class="project-title">` em vez de `<h3>`, para manter a galeria contínua sem duplicar paragens de teclado ou leitores de ecrã) e mude a imagem, o nome, o estado, a frase, a linha de resumo (`.meta`) e as ligações (`class="btn primary"` para descarregar e `class="btn secondary"` para o código, com `aria-label` descritivo). Os estados são dois: `ready` (Disponível) e `building` (Em desenvolvimento). Um projeto entra na lista quando o seu repositório existe. A galeria contínua pressupõe pelo menos 4 projetos (para preencher a largura de `82rem` sem lacunas) e usa uma duração fixa de `38s` em `style.css` (ajustável ao ritmo desejado quando a lista crescer).
+Em `index.html`, copie um `<li class="project-card">` na lista `projects-list` e mude a imagem, o nome, o estado, a frase, a linha de resumo (`.meta`) e as ligações (`class="btn primary"` para descarregar e `class="btn secondary"` para o código, com `aria-label` descritivo). Os estados são dois: `ready` (Disponível) e `building` (Em desenvolvimento). Um projeto entra na lista quando o seu repositório existe. A galeria desliza horizontalmente por omissão (com `scroll-snap` e deslocação por teclado) e pode ser expandida em grelha pelo botão nativo `<details>` («Ver todos em grelha»).
 
 A imagem do projeto é um SVG quadrado em `img/`, com o nome do projeto, desenhado como os restantes.
 
