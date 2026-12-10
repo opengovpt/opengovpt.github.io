@@ -22,7 +22,7 @@
   --line: #dfe3eb;                   /* structural borders */
   --line-strong: #7d89a3;            /* interactive button borders (>= 3:1 non-text contrast on light surfaces) */
   --tint: #f7f8fa;                   /* subtle surfaces and the "Como funciona" band */
-  --notice: #f1f3f8;                 /* the first line, and the story/rule pictures' backgrounds */
+  --notice: #f1f3f8;                 /* top community notice, nav hover, open toggle, and neutral picture fills */
   --ready: #c2f2e2;                  /* "Disponível" badge background */
   --ready-ink: #005539;              /* "Disponível" badge text */
   --building: #e5eeff;               /* "Em desenvolvimento" badge and project SVG backgrounds */
@@ -151,23 +151,8 @@ img { display: block; max-width: 100%; height: auto; }
 .btn.secondary { background: var(--bg); color: var(--navy); border-color: var(--line-strong); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .top nav a, .btn {
+  .top nav a, .btn, .project-card {
     transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease;
-  }
-  .projects-stage {
-    transition: max-width 0s .5s allow-discrete, padding 0s .5s allow-discrete, overflow 0s .5s allow-discrete, mask-image 0s .5s allow-discrete;
-  }
-  .projects-marquee {
-    transition: display 0s .5s allow-discrete, width 0s .5s allow-discrete;
-  }
-  .projects-clone {
-    transition: display 0s .5s allow-discrete;
-  }
-  .projects-primary {
-    transition: display 0s .5s allow-discrete, grid-template-columns 0s .5s allow-discrete, padding-right 0s .5s allow-discrete;
-  }
-  .project-card {
-    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease, width 0s .5s allow-discrete;
   }
 }
 
@@ -252,7 +237,7 @@ img { display: block; max-width: 100%; height: auto; }
 .gallery-toggle[open] .gallery-btn { background: var(--notice); border-color: var(--navy); }
 
 /* Projects infinite rolling gallery (seamless -50% loop, capped to 82rem so >= 4 cards always fill viewport;
-   overflow: clip prevents browser fragment/find scrolling from opening gaps in the loop). */
+   overflow: clip with overflow: hidden fallback prevents browser fragment/find scrolling from opening gaps). */
 @keyframes gallery-roll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -262,6 +247,7 @@ img { display: block; max-width: 100%; height: auto; }
   position: relative;
   max-width: 82rem;
   margin: 0 auto;
+  overflow: hidden;
   overflow: clip;
   padding-block: .5rem 1.25rem;
   mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 1rem), transparent 100%);
@@ -274,6 +260,19 @@ img { display: block; max-width: 100%; height: auto; }
   }
 }
 
+/* Single semantic list: visually hidden during auto-roll so mouse clicks on .projects-marquee never shift layout,
+   and expanded immediately into a static grid whenever focus is inside .projects-list, toggled open, reduced motion, or print. */
+.projects-list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .projects-marquee {
   display: flex;
   width: max-content;
@@ -281,7 +280,7 @@ img { display: block; max-width: 100%; height: auto; }
   animation: gallery-roll 38s linear infinite;
 }
 
-.projects {
+.projects-track {
   display: flex;
   align-items: stretch;
   gap: 1.25rem;
@@ -318,13 +317,12 @@ img { display: block; max-width: 100%; height: auto; }
   .project-card img { width: 3.75rem; height: 3.75rem; }
 }
 
-/* Hover pauses smoothly in place on pointer devices. */
+/* Hover pauses the visual loop smoothly in place on pointer devices. */
 @media (hover: hover) {
   .projects-stage:hover .projects-marquee { animation-play-state: paused; }
 }
 
-/* Expanded static grid when toggled ("Ver todos em grelha") — kept in its own selector block with
-   zero :has() dependency so every browser supports the toggle cleanly and instantaneously. */
+/* Expanded static grid when toggled ("Ver todos em grelha") — zero :has() dependency. */
 .gallery-toggle[open] ~ .projects-stage {
   max-width: 66rem;
   padding-inline: clamp(1rem, 4vw, 1.75rem);
@@ -332,67 +330,46 @@ img { display: block; max-width: 100%; height: auto; }
   overflow: visible;
   mask-image: none;
   -webkit-mask-image: none;
-  transition-delay: 0s;
 }
-.gallery-toggle[open] ~ .projects-stage .projects-marquee {
-  display: block;
+.gallery-toggle[open] ~ .projects-stage .projects-marquee { display: none; }
+.gallery-toggle[open] ~ .projects-stage .projects-list {
+  position: static;
   width: auto;
-  animation: none;
-  transform: none;
-  transition-delay: 0s;
-}
-.gallery-toggle[open] ~ .projects-stage .projects-clone {
-  display: none;
-  transition-delay: 0s;
-}
-.gallery-toggle[open] ~ .projects-stage .projects-primary {
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.25rem;
-  padding-right: 0;
-  transition-delay: 0s;
 }
-.gallery-toggle[open] ~ .projects-stage .project-card {
-  width: auto;
-  transition-delay: 0s;
-}
+.gallery-toggle[open] ~ .projects-stage .projects-list .project-card { width: auto; }
 
-/* Expanded static grid while keyboard focus is inside .projects-primary.
-   Exit uses a 500ms discrete transition delay (set under prefers-reduced-motion: no-preference) so if a user
-   Tabs into the gallery and then clicks another project card with a mouse, the grid stays still through
-   mousedown/mouseup before resuming. Clicking a rolling card directly with a mouse never triggers
-   :focus-visible so rolling clicks stay still too. */
-.projects-stage:has(.projects-primary :focus-visible) {
+/* Expanded static grid whenever focus is inside .projects-list (keyboard Tab OR subsequent mouse clicks
+   inside the expanded list keep :focus-within true across mousedown/mouseup in all browsers; leaving focus
+   collapses immediately with zero delay so the next focused link is never pulled off-screen). */
+.projects-list:focus-within {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+}
+.projects-list:focus-within .project-card { width: auto; }
+
+.projects-stage:has(.projects-list:focus-within) {
   max-width: 66rem;
   padding-inline: clamp(1rem, 4vw, 1.75rem);
   padding-block: 0;
   overflow: visible;
   mask-image: none;
   -webkit-mask-image: none;
-  transition-delay: 0s;
 }
-.projects-stage:has(.projects-primary :focus-visible) .projects-marquee {
-  display: block;
-  width: auto;
-  animation: none;
-  transform: none;
-  transition-delay: 0s;
-}
-.projects-stage:has(.projects-primary :focus-visible) .projects-clone {
-  display: none;
-  transition-delay: 0s;
-}
-.projects-stage:has(.projects-primary :focus-visible) .projects-primary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 1.25rem;
-  padding-right: 0;
-  transition-delay: 0s;
-}
-.projects-stage:has(.projects-primary :focus-visible) .project-card {
-  width: auto;
-  transition-delay: 0s;
-}
+.projects-stage:has(.projects-list:focus-within) .projects-marquee { display: none; }
 
 @media (prefers-reduced-motion: reduce), print {
   .gallery-toggle { display: none; }
@@ -403,24 +380,20 @@ img { display: block; max-width: 100%; height: auto; }
     overflow: visible;
     mask-image: none;
     -webkit-mask-image: none;
-    transition: none;
   }
-  .projects-marquee {
-    display: block;
+  .projects-marquee { display: none; }
+  .projects-list {
+    position: static;
     width: auto;
-    animation: none;
-    transform: none;
-    transition: none;
-  }
-  .projects-clone { display: none; transition: none; }
-  .projects-primary {
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: 1.25rem;
-    padding-right: 0;
-    transition: none;
   }
-  .project-card { width: auto; transition: none; }
+  .projects-list .project-card { width: auto; }
 }
 
 .ask {
