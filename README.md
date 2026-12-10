@@ -1,7 +1,6 @@
 # opengov.pt
 
-A página de [opengov.pt](https://opengov.pt): diz o que o projeto é e mostra os seus projetos. Enquanto o
-domínio não aponta para aqui, está em <https://opengovpt.github.io>.
+A página de [opengov.pt](https://opengov.pt): diz o que o projeto é e mostra os seus projetos.
 
 ## Como é feita
 
@@ -17,9 +16,10 @@ Para a ver no seu computador, abra `index.html` no navegador.
 
 ## Acrescentar um projeto
 
-Em `index.html`, copie um `<li>` da lista `projects` e mude a imagem, o nome, o estado, a frase e as
-ligações. Os estados são dois: `ready` (Disponível) e `building` (Em desenvolvimento). Um projeto entra
-na lista quando o seu repositório existe.
+Em `index.html`, copie um `<li>` da lista `projects` e mude a imagem, o nome, o estado, a frase, a linha
+de resumo (`.meta`) e as ligações (`class="btn primary"` para descarregar e `class="btn secondary"` para
+o código, com `aria-label` descritivo). Os estados são dois: `ready` (Disponível) e `building`
+(Em desenvolvimento). Um projeto entra na lista quando o seu repositório existe.
 
 A imagem do projeto é um SVG quadrado em `img/`, com o nome do projeto, desenhado como os outros dois.
 
