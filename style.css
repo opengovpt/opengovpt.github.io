@@ -22,9 +22,11 @@
   --line: #dfe3eb;                   /* structural borders */
   --line-strong: #7d89a3;            /* interactive button borders (>= 3:1 non-text contrast on light surfaces) */
   --tint: #f7f8fa;                   /* subtle surfaces and the "Como funciona" band */
-  --notice: #f1f3f8;                 /* the first line, and the pictures' backgrounds */
-  --ready: #c2f2e2;      --ready-ink: #005539;
-  --building: #e5eeff;   --building-ink: #0338a2;
+  --notice: #f1f3f8;                 /* the first line, and the story/rule pictures' backgrounds */
+  --ready: #c2f2e2;                  /* "Disponível" badge background */
+  --ready-ink: #005539;              /* "Disponível" badge text */
+  --building: #e5eeff;               /* "Em desenvolvimento" badge and project SVG backgrounds */
+  --building-ink: #0338a2;           /* "Em desenvolvimento" badge text */
   color-scheme: light;
 }
 
@@ -43,20 +45,8 @@ body {
 
 .wrap { display: block; max-width: 66rem; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 1.75rem); }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
 a { color: var(--blue); font-weight: 500; text-underline-offset: .18em; }
-a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 h1, h2, h3, .project-title { margin: 0; color: var(--navy); font-weight: 700; }
 h1 { font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 h2 { font-size: clamp(1.5rem, 3.5vw, 1.875rem); line-height: 1.25; letter-spacing: -.015em; }
@@ -161,8 +151,23 @@ img { display: block; max-width: 100%; height: auto; }
 .btn.secondary { background: var(--bg); color: var(--navy); border-color: var(--line-strong); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .top nav a, .btn, .project-card {
+  .top nav a, .btn {
     transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease;
+  }
+  .projects-stage {
+    transition: max-width 0s .5s allow-discrete, padding 0s .5s allow-discrete, overflow 0s .5s allow-discrete, mask-image 0s .5s allow-discrete;
+  }
+  .projects-marquee {
+    transition: display 0s .5s allow-discrete, width 0s .5s allow-discrete;
+  }
+  .projects-clone {
+    transition: display 0s .5s allow-discrete;
+  }
+  .projects-primary {
+    transition: display 0s .5s allow-discrete, grid-template-columns 0s .5s allow-discrete, padding-right 0s .5s allow-discrete;
+  }
+  .project-card {
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease, width 0s .5s allow-discrete;
   }
 }
 
@@ -239,21 +244,15 @@ img { display: block; max-width: 100%; height: auto; }
 .section-lead { max-width: 42rem; margin-top: .375rem; font-size: 1rem; color: var(--quiet); }
 .tint { background: var(--tint); }
 
-/* Projects header & pure-CSS pause/grid toggle (WCAG 2.2 SC 2.2.2) */
-.projects-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: .875rem 1.5rem;
-}
-.gallery-btn { flex: none; user-select: none; }
-.label-play { display: none; }
-.gallery-toggle:checked ~ .wrap .label-pause { display: none; }
-.gallery-toggle:checked ~ .wrap .label-play { display: inline; }
-.gallery-toggle:focus-visible ~ .wrap .gallery-btn { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* Projects header & native <details> grid toggle (Enter + Space + mouse/touch, WCAG 2.2 SC 2.2.2) */
+.projects-head { margin-bottom: .875rem; }
+.gallery-toggle { margin-bottom: 1.5rem; }
+.gallery-btn { list-style: none; user-select: none; }
+.gallery-btn::-webkit-details-marker { display: none; }
+.gallery-toggle[open] .gallery-btn { background: var(--notice); border-color: var(--navy); }
 
-/* Projects infinite rolling gallery (seamless -50% loop, capped to 82rem so 4 cards always fill viewport) */
+/* Projects infinite rolling gallery (seamless -50% loop, capped to 82rem so >= 4 cards always fill viewport;
+   overflow: clip prevents browser fragment/find scrolling from opening gaps in the loop). */
 @keyframes gallery-roll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -263,8 +262,8 @@ img { display: block; max-width: 100%; height: auto; }
   position: relative;
   max-width: 82rem;
   margin: 0 auto;
-  overflow: hidden;
-  padding-block: .25rem .5rem;
+  overflow: clip;
+  padding-block: .5rem 1.25rem;
   mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 1rem), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1rem, #000 calc(100% - 1rem), transparent 100%);
 }
@@ -324,39 +323,79 @@ img { display: block; max-width: 100%; height: auto; }
   .projects-stage:hover .projects-marquee { animation-play-state: paused; }
 }
 
-/* Expanded static grid when keyboard focus enters the gallery (:has(:focus-visible) so mouse/touch clicks on
-   rolling cards still navigate cleanly), when toggled ("Ver todos"), or when the user prefers reduced motion —
-   guarantees zero clipped focus stops (WCAG 2.2 SC 2.4.11 & 2.2.2). */
-.projects-stage:has(:focus-visible),
-.gallery-toggle:checked ~ .projects-stage {
+/* Expanded static grid when toggled ("Ver todos em grelha") — kept in its own selector block with
+   zero :has() dependency so every browser supports the toggle cleanly and instantaneously. */
+.gallery-toggle[open] ~ .projects-stage {
   max-width: 66rem;
   padding-inline: clamp(1rem, 4vw, 1.75rem);
   padding-block: 0;
   overflow: visible;
   mask-image: none;
   -webkit-mask-image: none;
+  transition-delay: 0s;
 }
-.projects-stage:has(:focus-visible) .projects-marquee,
-.gallery-toggle:checked ~ .projects-stage .projects-marquee {
+.gallery-toggle[open] ~ .projects-stage .projects-marquee {
   display: block;
   width: auto;
   animation: none;
   transform: none;
+  transition-delay: 0s;
 }
-.projects-stage:has(:focus-visible) .projects-clone,
-.gallery-toggle:checked ~ .projects-stage .projects-clone { display: none; }
-.projects-stage:has(:focus-visible) .projects-primary,
-.gallery-toggle:checked ~ .projects-stage .projects-primary {
+.gallery-toggle[open] ~ .projects-stage .projects-clone {
+  display: none;
+  transition-delay: 0s;
+}
+.gallery-toggle[open] ~ .projects-stage .projects-primary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.25rem;
   padding-right: 0;
+  transition-delay: 0s;
 }
-.projects-stage:has(:focus-visible) .project-card,
-.gallery-toggle:checked ~ .projects-stage .project-card { width: auto; }
+.gallery-toggle[open] ~ .projects-stage .project-card {
+  width: auto;
+  transition-delay: 0s;
+}
 
-@media (prefers-reduced-motion: reduce) {
-  .gallery-btn { display: none; }
+/* Expanded static grid while keyboard focus is inside .projects-primary.
+   Exit uses a 500ms discrete transition delay (set under prefers-reduced-motion: no-preference) so if a user
+   Tabs into the gallery and then clicks another project card with a mouse, the grid stays still through
+   mousedown/mouseup before resuming. Clicking a rolling card directly with a mouse never triggers
+   :focus-visible so rolling clicks stay still too. */
+.projects-stage:has(.projects-primary :focus-visible) {
+  max-width: 66rem;
+  padding-inline: clamp(1rem, 4vw, 1.75rem);
+  padding-block: 0;
+  overflow: visible;
+  mask-image: none;
+  -webkit-mask-image: none;
+  transition-delay: 0s;
+}
+.projects-stage:has(.projects-primary :focus-visible) .projects-marquee {
+  display: block;
+  width: auto;
+  animation: none;
+  transform: none;
+  transition-delay: 0s;
+}
+.projects-stage:has(.projects-primary :focus-visible) .projects-clone {
+  display: none;
+  transition-delay: 0s;
+}
+.projects-stage:has(.projects-primary :focus-visible) .projects-primary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+  padding-right: 0;
+  transition-delay: 0s;
+}
+.projects-stage:has(.projects-primary :focus-visible) .project-card {
+  width: auto;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .gallery-toggle { display: none; }
   .projects-stage {
     max-width: 66rem;
     padding-inline: clamp(1rem, 4vw, 1.75rem);
@@ -364,21 +403,24 @@ img { display: block; max-width: 100%; height: auto; }
     overflow: visible;
     mask-image: none;
     -webkit-mask-image: none;
+    transition: none;
   }
   .projects-marquee {
     display: block;
     width: auto;
     animation: none;
     transform: none;
+    transition: none;
   }
-  .projects-clone { display: none; }
+  .projects-clone { display: none; transition: none; }
   .projects-primary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: 1.25rem;
     padding-right: 0;
+    transition: none;
   }
-  .project-card { width: auto; }
+  .project-card { width: auto; transition: none; }
 }
 
 .ask {
