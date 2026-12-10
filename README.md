@@ -16,12 +16,9 @@ Para a ver no seu computador, abra `index.html` no navegador.
 
 ## Acrescentar um projeto
 
-Em `index.html`, copie um `<li>` da lista `projects` e mude a imagem, o nome, o estado, a frase, a linha
-de resumo (`.meta`) e as ligações (`class="btn primary"` para descarregar e `class="btn secondary"` para
-o código, com `aria-label` descritivo). Os estados são dois: `ready` (Disponível) e `building`
-(Em desenvolvimento). Um projeto entra na lista quando o seu repositório existe.
+Em `index.html`, copie um `<li class="project-card">` na lista `projects-primary` (e o cartão espelho correspondente em `projects-clone`, com `tabindex="-1"` nas ligações e `<p class="project-title">` em vez de `<h3>`, para manter a galeria contínua sem duplicar paragens de teclado ou leitores de ecrã) e mude a imagem, o nome, o estado, a frase, a linha de resumo (`.meta`) e as ligações (`class="btn primary"` para descarregar e `class="btn secondary"` para o código, com `aria-label` descritivo). Os estados são dois: `ready` (Disponível) e `building` (Em desenvolvimento). Um projeto entra na lista quando o seu repositório existe.
 
-A imagem do projeto é um SVG quadrado em `img/`, com o nome do projeto, desenhado como os outros dois.
+A imagem do projeto é um SVG quadrado em `img/`, com o nome do projeto, desenhado como os restantes.
 
 ## O aspeto
 

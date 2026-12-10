@@ -75,15 +75,25 @@
 </ol>
 </section>
 
-<section id="projetos" class="band">
+<section id="projetos" class="band projects-band">
+<input class="sr-only gallery-toggle" type="checkbox" id="galeria-pausa">
 <div class="wrap">
-<div class="section-head">
+<div class="section-head projects-head">
+<div>
 <h2>Projetos</h2>
 <p class="section-lead">Cada sistema público tem o seu repositório, pronto a usar ou em construção.</p>
 </div>
-<!-- One <li> per project, with its picture in img/. A new project is a copy of one of these, and nothing else. -->
-<ul class="projects">
-<li>
+<label class="btn secondary gallery-btn" for="galeria-pausa">
+<span class="label-pause">Ver todos</span>
+<span class="label-play">Rolar galeria</span>
+</label>
+</div>
+</div>
+<!-- Continuous infinite gallery with zero JS: primary list for semantics/keyboard, visual clone hidden from AT and Tab order. -->
+<div class="projects-stage">
+<div class="projects-marquee">
+<ul class="projects projects-primary">
+<li class="project-card">
 <div class="project-body">
 <img src="img/sigo.svg" alt="" width="96" height="96">
 <div class="project-info">
@@ -97,22 +107,106 @@
 <a class="btn secondary" href="https://github.com/opengovpt/sigo" aria-label="Ver código do sigo">Ver código</a>
 </p>
 </li>
-<li>
+<li class="project-card">
 <div class="project-body">
 <img src="img/ru.svg" alt="" width="96" height="96">
 <div class="project-info">
 <h3>ru <span class="state building">Em desenvolvimento</span></h3>
 <p>Relatório Único: o Anexo C, da formação contínua.</p>
-<p class="meta">Biblioteca Go · XML Anexo C</p>
+<p class="meta">Biblioteca Go · API HTTP · MCP</p>
 </div>
 </div>
 <p class="links">
 <a class="btn secondary" href="https://github.com/opengovpt/ru" aria-label="Ver código do ru">Ver código</a>
 </p>
 </li>
+<li class="project-card">
+<div class="project-body">
+<img src="img/efatura.svg" alt="" width="96" height="96">
+<div class="project-info">
+<h3>efatura <span class="state building">Em desenvolvimento</span></h3>
+<p>Faturação AT: séries ATCUD, faturas, guias de transporte e códigos QR.</p>
+<p class="meta">Biblioteca Go · API HTTP · MCP</p>
+</div>
+</div>
+<p class="links">
+<a class="btn secondary" href="https://github.com/opengovpt/efatura" aria-label="Ver código do efatura">Ver código</a>
+</p>
+</li>
+<li class="project-card">
+<div class="project-body">
+<img src="img/saft.svg" alt="" width="96" height="96">
+<div class="project-info">
+<h3>saft <span class="state building">Em desenvolvimento</span></h3>
+<p>SAF-T (PT) 1.04_01: validação, reconciliação, IVA e assinaturas.</p>
+<p class="meta">Biblioteca Go · API HTTP · MCP</p>
+</div>
+</div>
+<p class="links">
+<a class="btn secondary" href="https://github.com/opengovpt/saft" aria-label="Ver código do saft">Ver código</a>
+</p>
+</li>
 </ul>
+<div class="projects projects-clone" aria-hidden="true">
+<div class="project-card">
+<div class="project-body">
+<img src="img/sigo.svg" alt="" width="96" height="96">
+<div class="project-info">
+<p class="project-title">sigo <span class="state ready">Disponível</span></p>
+<p>Formação profissional: cursos, ações e inscrições no SIGO.</p>
+<p class="meta">Biblioteca Go · API HTTP · MCP</p>
+</div>
+</div>
+<p class="links">
+<a class="btn primary" href="https://github.com/opengovpt/sigo/releases/latest" tabindex="-1">Descarregar</a>
+<a class="btn secondary" href="https://github.com/opengovpt/sigo" tabindex="-1">Ver código</a>
+</p>
+</div>
+<div class="project-card">
+<div class="project-body">
+<img src="img/ru.svg" alt="" width="96" height="96">
+<div class="project-info">
+<p class="project-title">ru <span class="state building">Em desenvolvimento</span></p>
+<p>Relatório Único: o Anexo C, da formação contínua.</p>
+<p class="meta">Biblioteca Go · API HTTP · MCP</p>
+</div>
+</div>
+<p class="links">
+<a class="btn secondary" href="https://github.com/opengovpt/ru" tabindex="-1">Ver código</a>
+</p>
+</div>
+<div class="project-card">
+<div class="project-body">
+<img src="img/efatura.svg" alt="" width="96" height="96">
+<div class="project-info">
+<p class="project-title">efatura <span class="state building">Em desenvolvimento</span></p>
+<p>Faturação AT: séries ATCUD, faturas, guias de transporte e códigos QR.</p>
+<p class="meta">Biblioteca Go · API HTTP · MCP</p>
+</div>
+</div>
+<p class="links">
+<a class="btn secondary" href="https://github.com/opengovpt/efatura" tabindex="-1">Ver código</a>
+</p>
+</div>
+<div class="project-card">
+<div class="project-body">
+<img src="img/saft.svg" alt="" width="96" height="96">
+<div class="project-info">
+<p class="project-title">saft <span class="state building">Em desenvolvimento</span></p>
+<p>SAF-T (PT) 1.04_01: validação, reconciliação, IVA e assinaturas.</p>
+<p class="meta">Biblioteca Go · API HTTP · MCP</p>
+</div>
+</div>
+<p class="links">
+<a class="btn secondary" href="https://github.com/opengovpt/saft" tabindex="-1">Ver código</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+<div class="wrap">
 <div class="ask">
-<p><strong>Que sistema lhe faz falta?</strong> Sugira o próximo no GitHub.</p>
+<p><strong>Que sistema lhe faz falta?</strong> Sugira o próximo projeto.</p>
 <a class="btn secondary" href="https://github.com/opengovpt/opengovpt.github.io/issues/new">Propor no GitHub</a>
 </div>
 </div>
