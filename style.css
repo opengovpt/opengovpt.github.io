@@ -235,19 +235,16 @@ img { display: block; max-width: 100%; height: auto; }
 .gallery-toggle { margin-bottom: 1.25rem; }
 .gallery-btn { list-style: none; user-select: none; }
 .gallery-btn::-webkit-details-marker { display: none; }
-.gallery-toggle .lbl-open { display: none; }
-.gallery-toggle[open] .lbl-closed { display: none; }
-.gallery-toggle[open] .lbl-open { display: inline; }
 .gallery-toggle[open] .gallery-btn { background: var(--notice); border-color: var(--navy); }
 
-/* Scrollable horizontal gallery: trackpad/touch swipe, visible thin scrollbar, scroll-snap,
-   and keyboard arrow scrolling on the focused region. The next card peeks in from the right edge
-   on both desktop and mobile to signal horizontal scrollability. */
+/* Scrollable horizontal gallery: trackpad/touch swipe, thin scrollbar, scroll-snap, and keyboard
+   arrow scrolling on the focused region. Card sizing ensures the next card peeks in from the right
+   edge across every viewport width from 280px through 1440px. */
 .projects-scroller {
   max-width: 66rem;
   margin: 0 auto;
   padding-inline: clamp(1rem, 4vw, 1.75rem);
-  padding-block: .25rem 1rem;
+  padding-block: .75rem 1.125rem;
   scroll-padding-inline: clamp(1rem, 4vw, 1.75rem);
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -263,14 +260,14 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 1.25rem;
 }
 
-/* Trailing spacer so the last card keeps right-side breathing room inside the overflow container. */
+/* Trailing spacer matching the container's right padding so the last card keeps symmetric breathing room. */
 .projects-list::after {
   content: "";
-  flex: 0 0 clamp(.25rem, 2vw, .75rem);
+  flex: 0 0 max(.0625rem, calc(clamp(1rem, 4vw, 1.75rem) - 1.25rem));
 }
 
 .project-card {
-  flex: 0 0 min(24rem, calc(100% - 2.25rem));
+  flex: 0 0 min(23rem, calc(100% - 2.5rem));
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -279,6 +276,11 @@ img { display: block; max-width: 100%; height: auto; }
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 12px;
+}
+@media (min-width: 44rem) {
+  .project-card {
+    flex: 0 0 min(24rem, calc((100% - 3.75rem) / 2));
+  }
 }
 .project-body { display: flex; align-items: flex-start; gap: 1rem; }
 .project-card img { flex: none; width: 4.25rem; height: 4.25rem; border-radius: 8px; }
@@ -306,17 +308,15 @@ img { display: block; max-width: 100%; height: auto; }
 .gallery-toggle[open] ~ .projects-scroller .projects-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 1.25rem;
 }
 .gallery-toggle[open] ~ .projects-scroller .projects-list::after { display: none; }
 .gallery-toggle[open] ~ .projects-scroller .project-card {
   flex: auto;
-  width: auto;
   scroll-snap-align: none;
 }
 
 @media print {
-  .gallery-toggle { display: none; }
+  .gallery-toggle, .gallery-hint { display: none; }
   .projects-scroller {
     overflow: visible;
     padding-block: 0;
@@ -324,13 +324,12 @@ img { display: block; max-width: 100%; height: auto; }
   .projects-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: 1.25rem;
   }
   .projects-list::after { display: none; }
   .project-card {
     flex: auto;
-    width: auto;
     scroll-snap-align: none;
+    break-inside: avoid;
   }
 }
 
