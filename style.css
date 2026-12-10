@@ -301,6 +301,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* Expanded static grid when toggled ("Ver todos em grelha"). */
+.projects-band:has(.gallery-toggle[open]) .gallery-hint { display: none; }
 .gallery-toggle[open] ~ .projects-scroller {
   overflow: visible;
   padding-block: 0;
@@ -311,7 +312,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .gallery-toggle[open] ~ .projects-scroller .projects-list::after { display: none; }
 .gallery-toggle[open] ~ .projects-scroller .project-card {
-  flex: auto;
   scroll-snap-align: none;
 }
 
@@ -327,7 +327,6 @@ img { display: block; max-width: 100%; height: auto; }
   }
   .projects-list::after { display: none; }
   .project-card {
-    flex: auto;
     scroll-snap-align: none;
     break-inside: avoid;
   }
